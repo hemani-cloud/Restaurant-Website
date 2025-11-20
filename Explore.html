@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Hotel</title>
+    <style>
+                      /* Base Reset */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #B89C65; /* Brown background */
+            padding: 1rem 2rem;
+        }
+
+        /* Navigation Layout */
+        .navbar {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 150px;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #ffd7a0;
+        }
+
+        .nav-menu li a.active {
+            font-weight: bold;
+            color: black;
+        }
+
+        /* 🔧 Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 0.75rem;
+            }
+
+            .nav-menu li a {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Header Layout */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #d7cbba; /* soft beige */
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Branding */
+        .brand h1 {
+            font-size: 1.5rem;
+            color: #bc7d5e;
+        }
+
+        .brand .tagline {
+            font-size: 0.9rem;
+            color: #f4f2f0;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 20px;
+            height: 40px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            width: 500px;
+        }
+
+        .search-box .icon {
+            margin-left: 0.5rem;
+            color: #bc7d5e;
+        }
+
+        /* Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icons .icon {
+            font-size: 1.2rem;
+            color: #bc7d5e;
+            cursor: pointer;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+         .hero {
+            position: relative;
+            margin-top: 20px;
+            height: 400px;
+            background-image: url('images/unsplash_zS2E12aPO00.png'); /* Replace with actual image path */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .restaurant-collections {
+            width: 100%;
+            margin: auto;
+            padding: 2rem;
+        }
+
+        .restaurant-collections h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .collection-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .collection-card:hover {
+            transform: scale(1.03);
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .collection-card h3 {
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+            color: #090909;
+        }
+
+        .collection-card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+       .footer {
+            background-color: #d4b07f;
+            color: white;
+            text-align: center;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            text-align: left;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 2rem 0;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+            gap: 15px; /* Space between items */
+            padding: 10px;
+            text-align: left;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-contact{
+            text-align: right;
+            margin-right: 30px;
+        }
+
+        .footer-contact p {
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        .footer-contact i{
+            color: #555555;
+        }
+        .footer-social {
+            margin: 1rem 0;
+        }
+
+        .footer-social a{
+            width: 24px;
+            font-size: 30px;
+            vertical-align: middle;
+            text-align: left;
+            color: rgb(41, 163, 244);
+        }
+        .footer-address{
+            width: 100%;
+            background-color: rgb(33, 32, 32);
+        }
+        .footer-copy {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col {
+                width: 100%;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Reservation.html">Reservation</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Aboutus.html">About us</a></li>
+                <li><a href="Contact.html">Contact us</a></li>
+                <li><a href="Help.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+    <header class="top-nav">
+        <div class="brand">
+            <h1>Book<span style="color: black;">mytable</span></h1>
+            <p class="tagline">Never wait for your meal</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search..." />
+            <span class="icon"><i class="bi bi-search"></i></span> <!-- magnifying glass -->
+        </div>
+        <div class="nav-icons">
+            <span class="icon"><i class="bi bi-bell"></i></span> <!-- notification bell -->
+            <a href="Contact.html"><span class="icon"><i class="bi bi-headset"></i></span></a> <!-- refresh -->
+            <a href="Wishlist.html"><span class="icon"><i class="bi bi-heart"></i></span></a><!-- heart -->
+            <img src="images/Photo by Dani.png" alt="User Profile" class="profile-pic" />
+        </div>
+    </header>
+    <section class="hero">
+    </section>
+    <section class="restaurant-collections">
+        <h2>Explore restaurants by famous collections in Chennai</h2>
+        <div class="collection-grid">
+            <div class="collection-card">
+                <a href="Reservation.html"><img src="images/unsplash_OlHQyIHQorc.png" alt="Perfect Buffet" /></a>
+                <h3>Perfect-Buffet</h3>
+                <p>7 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_NvxVZ3xMc2M.png" alt="Barbeque" />
+                <h3>Barbeque</h3>
+                <p>6 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_NvxVZ3xMc2M-1.png" alt="Chinese" />
+                <h3>Chinese</h3>
+                <p>5 Restaurants found</p>
+            </div>  
+            
+            <div class="collection-card">
+                <img src="images/unsplash_zS2E12aPO00-1.png" alt="Perfect Buffet" />
+                <h3>Dinning-Resi</h3>
+                <p>7 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_rgzoI430PBs.png" alt="Barbeque" />
+                <h3>Romanic</h3>
+                <p>6 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_8TH0fB63XWg.png" alt="Chinese" />
+                <h3>Luxury</h3>
+                <p>5 Restaurants found</p>
+            </div>  
+
+            <div class="collection-card">
+                <img src="images/unsplash_OlHQyIHQorc.png" alt="Perfect Buffet" />
+                <h3>Perfect-Buffet</h3>
+                <p>7 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_NvxVZ3xMc2M.png" alt="Barbeque" />
+                <h3>Barbeque</h3>
+                <p>6 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_NvxVZ3xMc2M-1.png" alt="Chinese" />
+                <h3>Chinese</h3>
+                <p>5 Restaurants found</p>
+            </div>  
+
+           <div class="collection-card">
+                <img src="images/unsplash_zS2E12aPO00-1.png" alt="Perfect Buffet" />
+                <h3>Dinning-Resi</h3>
+                <p>7 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_rgzoI430PBs.png" alt="Barbeque" />
+                <h3>Romanic</h3>
+                <p>6 Restaurants found</p>
+            </div>
+            <div class="collection-card">
+                <img src="images/unsplash_8TH0fB63XWg.png" alt="Chinese" />
+                <h3>Luxury</h3>
+                <p>5 Restaurants found</p>
+            </div>    
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Customer Reviews</a></li>
+                    <li><a href="#">Add Your Restaurant</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policy Info</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Cookies Policy</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Cities</h4>
+                <ul>
+                    <li><a href="#">Chennai</a></li>
+                    <li><a href="#">Bangalore</a></li>
+                    <li><a href="#">Hyderabad</a></li>
+                    <li><a href="#">Mumbai</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Booking Status</a></li>
+                    <li><a href="#">Add Restaurant</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr />
+        <div class="footer-links">
+            <a href="#">Restaurant in Chennai</a>
+            <a href="#">Restaurant in Bangalore</a>
+            <a href="#">Restaurant in Hyderabad</a>
+            <a href="#">Restaurant in Pune</a>
+            <a href="#">Restaurant in Kolkata</a>
+            <a href="#">Restaurant in Mumbai</a>
+        </div>
+        <div class="footer-address">
+            <div class="footer-contact">
+                <p><i class="bi bi-telephone-fill"></i> (123) 8940–985498</p>
+                <p><i class="bi bi-envelope"></i> Info@Bookmytable.com</p>
+                <p><i class="bi bi-geo-alt-fill"></i> Chennai 54375387</p>
+            </div>
+            <p class="footer-copy">© 2025 Book My Table.Co.in. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleHeart(element) {
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

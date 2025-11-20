@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+    <style>
+                      /* Base Reset */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #B89C65; /* Brown background */
+            padding: 1rem 2rem;
+        }
+
+        /* Navigation Layout */
+        .navbar {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 150px;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #ffd7a0;
+        }
+
+        .nav-menu li a.active {
+            font-weight: bold;
+            color: black;
+        }
+
+        /* 🔧 Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 0.75rem;
+            }
+
+            .nav-menu li a {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Header Layout */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #d7cbba; /* soft beige */
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Branding */
+        .brand h1 {
+            font-size: 1.5rem;
+            color: #bc7d5e;
+        }
+
+        .brand .tagline {
+            font-size: 0.9rem;
+            color: #f4f2f0;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 20px;
+            height: 40px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            width: 500px;
+        }
+
+        .search-box .icon {
+            margin-left: 0.5rem;
+            color: #bc7d5e;
+        }
+
+        /* Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icons .icon {
+            font-size: 1.2rem;
+            color: #bc7d5e;
+            cursor: pointer;
+        }
+
+        .profile-pic {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+         
+
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 1.5rem;
+            
+        }
+
+        .card {
+            height: 400px;
+            display: flex;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px grey;
+            
+        }
+
+        .card img {
+        width: 1000px;
+        object-fit: cover;
+        }
+
+        .info {
+            width: 50%;
+            padding: 1rem;
+        }
+        .cost{
+            color: #B89C65;
+        }
+        .rating {
+            color: gold;
+            font-size: 1.2rem;
+        }
+        .heart {
+            margin-right: 20px;
+            font-size: 1.5rem;
+            color: #ccc; /* default gray */
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .heart.active {
+            color: #B89C65; /* filled heart */
+        }
+        /* 🌐 Responsive tweaks */
+        @media (max-width: 768px) {
+            .card img{
+            width: 200px;
+            }
+            .info h2 {
+                font-size: 1.2rem;
+            }
+
+            .info p {
+                font-size: 0.9rem;
+            }
+        }
+        
+       .button-container {
+      display: flex;
+      width: 100%;
+    }
+
+    .button-container button {
+      flex: 1;
+      padding: 1.5rem;
+      font-size: 1.2rem;
+      border: none;
+      cursor: pointer;
+      background-color: #eee;
+      transition: background 0.3s ease;
+      border-bottom: 4px solid transparent;
+    }
+
+    .button-container button.active {
+      background-color: #fff;
+      border-bottom: 4px solid #ff9800;
+    }
+
+    .info-box {
+      padding: 2rem;
+      font-size: 1.1rem;
+      background-color: #f9f9f9;
+      border-top: 1px solid #ccc;
+      min-height: 150px;
+    }
+    .overview{
+            display: flex;
+            width: 100%;
+            font-size: 20px;
+            gap:30px;
+            margin-left: 20px;
+        }
+        
+        .overview-left{
+            width: 50%;
+        }
+        .overview-right{
+            margin-top: 30px;
+        }
+        .reserve-btn{
+            margin-top: 20px;
+            background-color:#B89C65 ;
+            color: white;
+            font-size: 20px;
+            padding: 10px;
+            width: 300px;
+        }
+          .grid-container {
+        background-color: #F5EBDD;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .grid-item {
+        position: relative;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .grid-item img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .grid-item h4 {
+        font-size: 30px;
+      margin: 0.5rem 0;
+    }
+
+    .grid-item p {
+       font-size: 30px;  
+      margin: 0.5rem;
+      color: #555;
+    } 
+    .grid-item button{
+        font-size: 20px;
+        background-color: #B89C65;
+        color: white;
+        width: 150px;
+        height: 30px;
+        margin-bottom: 20px;
+    }
+    .heart1 {
+        position:absolute;
+        top:550px;
+        right: 50px;
+        font-size: 1.5rem;
+        color: #ccc; /* default gray */
+        cursor: pointer;
+        transition: color 0.3s ease;
+    }
+
+    .heart1.active {
+        color: #B89C65; /* filled heart */
+    }
+    .menu-section {
+      max-width: 100%;
+    
+    }
+
+    .menu-title {
+    background-color: #F5EBDD;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .menu-tabs {
+      display: grid;
+     
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-tab {
+        
+      padding: 1rem;
+      background-color: #eee;
+      text-align: center;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: bold;
+    }
+
+    .menu-tab.active {
+      background-color: #B89C65;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+        .footer {
+            background-color: #d4b07f;
+            color: white;
+            text-align: center;
+            
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            text-align: left;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .footer hr {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            margin: 2rem 0;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+            gap: 15px; /* Space between items */
+            padding: 10px;
+            text-align: left;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-contact{
+            text-align: right;
+            margin-right: 30px;
+        }
+
+        .footer-contact p {
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        .footer-contact i{
+            color: #555555;
+        }
+        .footer-social {
+            margin: 1rem 0;
+        }
+
+        .footer-social a{
+            width: 24px;
+            font-size: 30px;
+            vertical-align: middle;
+            text-align: left;
+            color: rgb(41, 163, 244);
+        }
+        .footer-address{
+            width: 100%;
+            background-color: rgb(33, 32, 32);
+        }
+        .footer-copy {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col {
+                width: 100%;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li><a href="Home.html">Home</a></li>
+                <li><a href="Reservation.html" class="active">Reservation</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Aboutus.html">About us</a></li>
+                <li><a href="Contact.html">Contact us</a></li>
+                <li><a href="Help.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+    <header class="top-nav">
+        <div class="brand">
+            <h1>Book<span style="color: black;">mytable</span></h1>
+            <p class="tagline">Never wait for your meal</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search..." />
+            <span class="icon"><i class="bi bi-search"></i></span> <!-- magnifying glass -->
+        </div>
+        <div class="nav-icons">
+            <span class="icon"><i class="bi bi-bell"></i></span> <!-- notification bell -->
+            <a href="Contact.html"><span class="icon"><i class="bi bi-headset"></i></span></a> <!-- refresh -->
+            <a href="Wishlist.html"><span class="icon"><i class="bi bi-heart"></i></span></a><!-- heart -->
+            <img src="images/Photo by Dani.png" alt="User Profile" class="profile-pic" />
+        </div>
+    </header>
+    <section class="restaurant-list">
+        <div class="card">       
+            <img src="images/Frame 30680.png" alt="Grant Buffet" />
+            <div class="info">
+                <h2>Grant Buffet</h2>
+                <p>Upper Ground Floor,East court,Phoenix Market City,</p>
+                <p>Viman Nagar,chennai</p><hr>
+                <p>North Indian, Mohali, Italian, BBQ</p>
+                <p>Cost for Two:Rs.1000</p>
+                <p class="rating">★★★★★</p>
+            </div>
+            <span class="heart" onclick="toggleHeart(this)">&#10084;</span>
+        </div>       
+    </section>
+      <div class="button-container">
+    <button id="overviewBtn" class="active">Overview Restaurant</button>
+    <button id="menuBtn">Menu Card</button>
+  </div>
+
+  <div class="info-box" id="infoBox">
+    <section class="overview">
+        <div class="overview-left">
+            <h1>Grant Buffet Overview</h1>
+            <p>Phone Number</p>
+            <p>39883983923</p>
+            <p>Cuisines</p>
+            <p>North indian,Mohali,Italian,BBQ</p>
+            <p>Average Cost</p>
+            <p>₹1000 for two peoples(approx.)</p>
+            <p>Famous for</p>
+            <p>Decor,Live Music,Live Grill,Mutton<br>
+            Ronganjosh,Naan,Dahi Vada,Salads,Kulfi,<br>
+        Chikken Tikka</p>
+        </div>
+        <div class="overview-right">
+            <p>Opening hours</p>
+            <p>12noon-3pm,7pm-11pm</p>
+            <p>Address</p>
+            <p>Upper Ground Floor,East Court,Phoenix,<br>
+            Market City,Viman nagar,<br>
+        Chennai-623088</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d124344.46873448449!2d79.94112384728247!3d13.114090653870036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1763386465668!5m2!1sen!2sin" width="300px" height="200px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <br>
+        <a href="Reservetable.html"><button class="reserve-btn">Reserve Now</button>
+        </div>
+    </section>
+  </div>
+
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Customer Reviews</a></li>
+                    <li><a href="#">Add Your Restaurant</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Policy Info</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Cookies Policy</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Cities</h4>
+                <ul>
+                    <li><a href="#">Chennai</a></li>
+                    <li><a href="#">Bangalore</a></li>
+                    <li><a href="#">Hyderabad</a></li>
+                    <li><a href="#">Mumbai</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Help</h4>
+                <ul>
+                    <li><a href="#">Booking Status</a></li>
+                    <li><a href="#">Add Restaurant</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr />
+        <div class="footer-links">
+            <a href="#">Restaurant in Chennai</a>
+            <a href="#">Restaurant in Bangalore</a>
+            <a href="#">Restaurant in Hyderabad</a>
+            <a href="#">Restaurant in Pune</a>
+            <a href="#">Restaurant in Kolkata</a>
+            <a href="#">Restaurant in Mumbai</a>
+        </div>
+        <div class="footer-address">
+            <div class="footer-contact">
+                <p><i class="bi bi-telephone-fill"></i> (123) 8940–985498</p>
+                <p><i class="bi bi-envelope"></i> Info@Bookmytable.com</p>
+                <p><i class="bi bi-geo-alt-fill"></i> Chennai 54375387</p>
+            </div>
+            <p class="footer-copy">© 2025 Book My Table.Co.in. All rights reserved.</p>
+            <div class="footer-social">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        function toggleHeart(element) {
+            element.classList.toggle('active');
+        }
+        const buttons = document.querySelectorAll('.button-container button');
+            buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+
+    const overviewBtn = document.getElementById("overviewBtn");
+    const menuBtn = document.getElementById("menuBtn");
+    const infoBox = document.getElementById("infoBox");
+
+    overviewBtn.addEventListener("click", () => {
+      infoBox.innerHTML = `
+         <section class="overview">
+        <div class="overview-left">
+            <h1>Grant Buffet Overview</h1>
+            <p>Phone Number</p>
+            <p>39883983923</p>
+            <p>Cuisines</p>
+            <p>North indian,Mohali,Italian,BBQ</p>
+            <p>Average Cost</p>
+            <p>₹1000 for two peoples(approx.)</p>
+            <p>Famous for</p>
+            <p>Decor,Live Music,Live Grill,Mutton<br>
+            Ronganjosh,Naan,Dahi Vada,Salads,Kulfi,<br>
+        Chikken Tikka</p>
+        </div>
+        <div class="overview-right">
+            <p>Opening hours</p>
+            <p>12noon-3pm,7pm-11pm</p>
+            <p>Address</p>
+            <p>Upper Ground Floor,East Court,Phoenix,<br>
+            Market City,Viman nagar,<br>
+        Chennai-623088</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d124344.46873448449!2d79.94112384728247!3d13.114090653870036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1763386465668!5m2!1sen!2sin" width="300px" height="200px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <br>
+        <button class="reserve-btn">Reserve Now</button>
+        </div>
+    </section>
+      `;
+      overviewBtn.classList.add("active");
+      menuBtn.classList.remove("active");
+    });
+
+    menuBtn.addEventListener("click", () => {
+      infoBox.innerHTML = `
+       <div class="menu-section">
+        <div class="menu-title">Our Menu Card</div>
+        <div class="menu-tabs">
+            <div class="menu-tab" id="startersTab">Starters</div>
+            <div class="menu-tab" id="mainCourseTab">Main Course</div>
+            <div class="menu-tab active" id="dessertsTab">Desserts</div>
+            <div class="menu-tab" id="beveragesTab">Beverages</div>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div class="grid-item">
+            <img src="images/unsplash_O-hiJTQDa0I.png" alt="Panno Catto" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Panno Catto</h4>
+            <p>₹240</p>
+            <button>Add Item</button>
+        </div>
+        <div class="grid-item">
+            <img src="images/unsplash_jq02JcjxDik.png" alt="Brownie Ice" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Brownie Ice</h4>
+            <p>₹280</p>
+            <button>Add Item</button>
+        </div>
+        <div class="grid-item">
+            <img src="images/unsplash_dpKWiCh7g0U.png" alt="Cheese Cake" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Cheese Cake</h4>
+            <p>₹280</p>
+            <button>Add Item</button>
+        </div>
+
+        <div class="grid-item">
+            <img src="images/unsplash_4doynaKi3N8.png" alt="Panno Catto" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Apple Pie</h4>
+            <p>₹240</p>
+            <button>Add Item</button>
+        </div>
+        <div class="grid-item">
+            <img src="images/unsplash_jKCy1UKE-4Y.png" alt="Brownie Ice" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Gulab Jamun</h4>
+            <p>₹240</p>
+            <button>Add Item</button>
+        </div>
+        <div class="grid-item">
+            <img src="images/unsplash_pkR5R4tcTq8.png" alt="Cheese Cake" />
+            <span class="heart1" onclick="toggleHeart(this)">&#10084;</span>
+            <h4>Creme Bruele</h4>
+            <p>₹240</p>
+            <button>Add Item</button>
+        </div>
+    </div>
+      `;
+      menuBtn.classList.add("active");
+      overviewBtn.classList.remove("active");
+    });
+
+      function toggleHeart(element) {
+            element.classList.toggle('active');
+        }
+  </script>
+
+</body>
+</html>

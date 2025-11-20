@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                /* Base Reset */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Header Styling */
+        header {
+            background-color: #B89C65; /* Brown background */
+            padding: 1rem 2rem;
+        }
+
+        /* Navigation Layout */
+        .navbar {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 150px;
+        }
+
+        .nav-menu li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #ffd7a0;
+        }
+
+        .nav-menu li a.active {
+            font-weight: bold;
+            color: black;
+        }
+
+        /* 🔧 Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .navbar {
+                justify-content: flex-start;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .nav-menu li a {
+                font-size: 1rem;
+                padding: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1rem;
+            }
+
+            .nav-menu {
+                gap: 0.75rem;
+            }
+
+            .nav-menu li a {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Header Layout */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #d7cbba; /* soft beige */
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Branding */
+        .brand h1 {
+            font-size: 1.5rem;
+            color: #bc7d5e;
+        }
+
+        .brand .tagline {
+            font-size: 0.9rem;
+            color: #f1edea;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 20px;
+            height: 40px;
+            padding: 0.5rem 1rem;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            width: 500px;
+        }
+
+        .search-box .icon {
+            margin-left: 0.5rem;
+            color: #bc7d5e;
+        }
+
+        /* Icons */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icons button {
+            font-size: 1.2rem;
+            border-radius: 10px;
+            width: 150px;
+            height: 30px;
+            color: white;
+            background-color: #bc7d5e;
+            cursor: pointer;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+        }
+        .hero {
+            position: relative;
+            margin-top: 20px;
+            height: 400px;
+            background-image: url('images/Frame\ 419.png'); /* Replace with actual image path */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-overlay {
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .hero-overlay h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-overlay p {
+            font-size: 1.2rem;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .hero-overlay h2 {
+                font-size: 1.5rem;
+            }
+
+            .hero-overlay p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Slider Container */
+        .city-slider {
+            overflow: hidden;
+            width: 100%;
+            background-color: #fff;
+            padding: 2rem 0;
+        }
+
+        /* Track Animation */
+        .slider-track {
+            display: flex;
+            animation: slideLeft 10s linear infinite;
+        }
+
+        /* Individual Slides */
+        .slide {
+            flex: 1 50%;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .slide h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #5c3d2e;
+        }
+
+        .slide img {
+            height: 400px;
+            width: 600px;
+            border-radius: 10px;
+        }
+
+        /* Left-to-right animation */
+        @keyframes slideLeft {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Right-to-left animation (optional alternate) */
+        @keyframes slideRight {
+            0% { transform: translateX(-50%); }
+            50% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 📱 Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .slider-track {
+                flex-direction: column;
+                width: 100%;
+                animation: none; /* Disable animation on small screens */
+            }
+
+            .slide {
+                flex: 1 0 auto;
+                padding: 1rem 0;
+            }
+
+            .slide img {
+                width: 90%;
+            }
+
+            .slide h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide h3 {
+                font-size: 1rem;
+            }
+
+            .slide img {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        .how-it-works {
+            padding: 2rem;
+            background-color: #fff8f0;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #0d0d0c;
+        }
+
+        .steps-slider {
+            display: flex;
+            gap: 2rem;
+            padding-bottom: 1rem;
+        }
+
+        .step {
+            flex: 250px;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: scale(1.05);
+        }
+
+        .step img {
+            width: 60px;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            font-size: 1rem;
+            color: #101010;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .steps-slider {
+                gap: 1rem;
+            }
+
+            .step {
+                flex: 0 0 200px;
+            }
+
+            .how-it-works h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .step {
+                flex: 0 0 180px;
+                padding: 0.75rem;
+            }
+
+            .step img {
+                width: 50px;
+            }
+
+            .step p {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .reviews h2 {
+                font-size: 1.5rem;
+            }
+
+            .review-card {
+                padding: 1rem;
+            }
+
+            .review-card blockquote {
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .review-card blockquote {
+                font-size: 0.9rem;
+            }
+
+            .review-card img {
+                border-radius: 8px;
+            }
+        }
+        .hero1 {
+            position: relative;
+            margin-top: 20px;
+            height: 400px;
+            background-image: url('images/Frame\ 30682.png'); /* Replace with actual image path */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-overlay1 {
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .hero-overlay1 h2 {
+            font-size: 3rem; 
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 768px) {
+            .hero-overlay1 h2 {
+                font-size: 1.5rem;
+            }
+
+        }
+        .testimonials {
+            background-color: #B89C65;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-card {
+            border-radius: 12px;
+            padding: 1rem;
+            width: 450px;
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-card h3 {
+            font-size: 1.2rem;
+            color: #f5f2f1;
+        }
+
+        .stars {
+            color: #ffb700;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .testimonial-grid {
+                gap: 1.5rem;
+            }
+
+            .testimonial-card {
+                width: 200px;
+            }
+
+            .testimonials h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-card {
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .profile-pic {
+                width: 60px;
+                height: 60px;
+            }
+
+            .testimonial-card h3 {
+                font-size: 1rem;
+            }
+
+            .stars {
+                font-size: 1rem;
+            }
+        }
+        .subscribe-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            background-color: #f5e4d3;
+            flex-wrap: wrap;
+            
+        }
+
+        .contact-info, .subscribe-form {
+            flex: 300px;
+        }
+
+        .subscribe-form h3 {
+            font-size: 1.5rem;
+            color: #0e0d0d;
+            margin-top: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            color: #0a0909;
+            margin: 0.5rem 0;
+        }
+
+        .subscribe-form form {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .subscribe-form input {
+            width: 600px;
+            padding: 0.5rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .subscribe-form button {
+            padding: 0.5rem 1.2rem;
+            background-color: #96654c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .subscribe-form button:hover {
+            background-color: #7a5a45;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .subscribe-contact {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .subscribe-form form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .subscribe-form input,
+            .subscribe-form button {
+                width: 100%;
+            }
+        }
+       .footer {
+        background-color: #d4b07f;
+        color: white;
+        text-align: center;
+        }
+
+        .footer-top {
+        display: flex;
+        justify-content: space-between;
+        margin: 20px;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-bottom: 2rem;
+        }
+
+        .footer-col h4 {
+            text-align: left;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+        list-style: none;
+        text-align: left;
+        padding: 0;
+        }
+
+        .footer-col ul li {
+        margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+        color: white;
+        text-decoration: none;
+        font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+        text-decoration: underline;
+        }
+
+        .footer hr {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.3);
+        margin: 2rem 0;
+        }
+
+        .footer-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 equal-width columns */
+            gap: 15px; /* Space between items */
+            padding: 10px;
+            text-align: left;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+        text-decoration: underline;
+        }
+        .footer-contact{
+            text-align: right;
+            margin-right: 30px;
+        }
+
+        .footer-contact p {
+        margin-top: 30px;
+        font-size: 0.9rem;
+        }
+        .footer-contact i{
+            color: #555555;
+        }
+        .footer-social {
+        margin: 1rem 0;
+        }
+
+        .footer-social a{
+        width: 24px;
+        font-size: 30px;
+        vertical-align: middle;
+        text-align: left;
+        color: rgb(41, 163, 244);
+        }
+        .footer-address{
+            width: 100%;
+            background-color: rgb(33, 32, 32);
+        }
+        .footer-copy {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+        }
+
+        /* 📱 Media Queries */
+        @media (max-width: 768px) {
+            .footer-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-col {
+                width: 100%;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li><a href="Home.html" class="active">Home</a></li>
+                <li><a href="Reservation.html">Reservation</a></li>
+                <li><a href="Blog.html">Blog</a></li>
+                <li><a href="Aboutus.html">About us</a></li>
+                <li><a href="Contact.html">Contact us</a></li>
+                <li><a href="Help.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+    <header class="top-nav">
+        <div class="brand">
+            <h1>Book<span style="color: black;">mytable</span></h1>
+            <p class="tagline">Never wait for your meal</p>
+        </div>
+        <div class="search-box">
+            <input type="text" placeholder="Search..." />
+            <span class="icon"><i class="bi bi-search"></i></span> <!-- magnifying glass -->
+        </div>
+        <div class="nav-icons">
+          <button>Register</button>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-overlay">
+            <h2>Book Table at your favourite restaurant</h2>
+            <p>and get served instantly</p>
+        </div>
+    </section>
+    <h1 style="text-align: center;">Explore restaurant your city</h1>
+    <section class="city-slider">
+        <div class="slider-track">
+            <div class="slide hyderabad">
+                <a href="Explore.html"><img src="images/unsplash_AGdxYn7e-5Q.png" alt="Hyderabad Dish" /></a>
+                <h3>Hyderabad</h3>
+            </div>
+            <div class="slide chennai">
+                <a href="Explore.html"><img src="images/unsplash_tsB97NwNX28.png" alt="Chennai Burger" /></a>
+                <h3>Chennai</h3>
+            </div>
+            <div class="slide hyderabad">
+                <a href="Explore.html"><img src="images/unsplash_AGdxYn7e-5Q.png" alt="Hyderabad Dish" /></a>
+                <h3>Banglore</h3>
+            </div>
+            <div class="slide chennai">
+                <a href="Explore.html"><img src="images/unsplash_0sFJETeW64k.png" alt="Chennai Burger" /></a>
+                <h3>Mumbai</h3>
+            </div>
+            <div class="slide hyderabad">
+                <a href="Explore.html"><img src="images/unsplash_AGdxYn7e-5Q.png" alt="Hyderabad Dish" /></a>
+                 <h3>Hyderabad</h3>
+            </div>
+            <div class="slide chennai">
+                <a href="Explore.html"><img src="images/unsplash_tsB97NwNX28.png" alt="Chennai Burger" /></a>
+                <h3>Chennai</h3>
+            </div>
+        </div>
+    </section>
+    <section class="how-it-works">
+        <h2>How it works</h2>
+        <div class="steps-slider">
+            <div class="step">
+                <img src="images/search.png" alt="Search restaurant" />
+                <p>Search restaurant</p>
+            </div>
+            <div class="step">
+                <img src="images/datetime.png" alt="Select date/time" />
+                <p>Select date/time</p>
+            </div>
+            <div class="step">
+                <img src="images/reserve.png" alt="Reserve your table" />
+                <p>Reserve your table</p>
+            </div>
+            <div class="step">
+                <img src="images/serve.png" alt="Get served instantly" />
+                <p>Get served instantly</p>
+            </div>
+        </div>
+    </section>
+    <section class="hero1">
+        <div class="hero-overlay1">
+            <h2>Customer Review</h2>
+        </div>
+    </section>
+    <section class="testimonials">
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <img src="images/Photo by Patrick T'Kindt.png" alt="Aman P." class="profile-pic" />
+                <h3>Aman P.</h3>
+                <p class="stars">★★★★★</p>
+                <p>Great and excellent service</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="images/Photo by Lesly Juarez.png" alt="David P." class="profile-pic" />
+                <h3>David P.</h3>
+                <p class="stars">★★★★★</p>
+                <p>Great and excellent service</p>
+            </div>
+            <div class="testimonial-card">
+                <img src="images/Photo by H Liu.png" alt="Gopi P." class="profile-pic" />
+                <h3>Gopi P.</h3>
+                <p class="stars">★★★★★</p>
+                <p>Flexible Service</p>
+            </div>
+        </div>
+    </section>
+    <section class="subscribe-contact">
+        <div class="contact-info">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d124344.46873448449!2d79.94112384728247!3d13.114090653870036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1763386465668!5m2!1sen!2sin" width="900px" height="450px" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <p><i class="bi bi-telephone-fill"></i> (123) 8940-985498</p>
+            <p><i class="bi bi-envelope"></i> Info@Bookmytable.com</p>
+            <p><i class="bi bi-geo-alt-fill"></i> Chennai 54375387</p>
+        </div>
+
+        <div class="subscribe-form">
+            <h3>Get offers in Your Inbox</h3>
+            <form>
+            <input type="email" placeholder="Enter your mail" required />
+            <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </section>
+    <footer class="footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Customer Reviews</a></li>
+        <li><a href="#">Add Your Restaurant</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Policy Info</h4>
+      <ul>
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Cookies Policy</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Cities</h4>
+      <ul>
+        <li><a href="#">Chennai</a></li>
+        <li><a href="#">Bangalore</a></li>
+        <li><a href="#">Hyderabad</a></li>
+        <li><a href="#">Mumbai</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Booking Status</a></li>
+        <li><a href="#">Add Restaurant</a></li>
+      </ul>
+    </div>
+  </div>
+    <hr />
+  <div class="footer-links">
+    <a href="#">Restaurant in Chennai</a>
+    <a href="#">Restaurant in Bangalore</a>
+    <a href="#">Restaurant in Hyderabad</a>
+    <a href="#">Restaurant in Pune</a>
+    <a href="#">Restaurant in Kolkata</a>
+    <a href="#">Restaurant in Mumbai</a>
+  </div>
+    <div class="footer-address">
+        <div class="footer-contact">
+            <p><i class="bi bi-telephone-fill"></i> (123) 8940–985498</p>
+            <p><i class="bi bi-envelope"></i> Info@Bookmytable.com</p>
+            <p><i class="bi bi-geo-alt-fill"></i> Chennai 54375387</p>
+        </div>
+        <p class="footer-copy">© 2025 Book My Table.Co.in. All rights reserved.</p>
+        <div class="footer-social">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+        
+    </div>
+    </footer>
+</body>
+</html>
